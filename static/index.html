@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local RAG</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard-screen" class="glass-panel" style="max-width: 900px; height: 80vh;">
+            <h2>Your Knowledge Bases</h2>
+            <p style="opacity: 0.7; margin-bottom: 1rem;">Select a knowledge base or create a new one.</p>
+
+            <div id="kb-grid" class="kb-grid">
+                <!-- Dynamically populated -->
+                <div class="kb-card add-card" onclick="openCreateModal()">
+                    <div class="kb-icon"><ion-icon name="add-circle-outline"></ion-icon></div>
+                    <div class="kb-title">Create New</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create KB Modal -->
+        <div id="create-modal" class="glass-panel hidden"
+            style="position: absolute; z-index: 200; height: auto; padding: 2rem;">
+            <h3>New Knowledge Base</h3>
+            <input type="text" id="new-kb-name" placeholder="Enter name (e.g. Finance Docs)"
+                style="margin: 1rem 0; width: 100%;">
+            <div class="btn-group">
+                <button class="btn-secondary" onclick="closeCreateModal()">Cancel</button>
+                <button class="primary-btn" onclick="createKB()">Create</button>
+            </div>
+        </div>
+
+        <!-- Upload/Detail Section (Originally Upload Section) -->
+        <div id="upload-screen" class="glass-panel hidden">
+            <button class="back-btn" onclick="goToDashboard()"><ion-icon name="arrow-back"></ion-icon>
+                Dashboard</button>
+            <h2 id="current-kb-title">Knowledge Base</h2>
+            <p style="opacity: 0.7; margin-bottom: 2rem;">Upload a PDF to start chatting locally.</p>
+
+            <div class="upload-area" id="drop-zone">
+                <div class="icon">
+                    <ion-icon name="cloud-upload-outline"></ion-icon>
+                </div>
+                <h3>Drag & Drop PDF here</h3>
+                <p>or click to browse</p>
+                <input type="file" id="file-input" accept=".pdf" hidden>
+            </div>
+
+            <div id="file-list-container" class="file-list hidden">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div id="status-msg" style="margin-top: 1rem; height: 1.5rem; color: var(--accent);"></div>
+
+            <div id="action-buttons" class="btn-group hidden">
+                <button class="btn-secondary btn-danger" onclick="resetKB()">Reset KB</button>
+                <button class="primary-btn" onclick="startChat()">Start Chatting</button>
+            </div>
+        </div>
+
+        <!-- Chat Section -->
+        <div id="chat-interface" class="glass-panel hidden">
+            <div class="chat-header">
+                <h3><ion-icon name="document-text-outline"
+                        style="vertical-align: middle; margin-right: 8px;"></ion-icon> <span
+                        id="doc-name">Document</span></h3>
+                <button onclick="location.reload()"
+                    style="background:none; border:none; color:white; cursor:pointer; opacity:0.7;">
+                    <ion-icon name="close-circle-outline" size="large"></ion-icon>
+                </button>
+            </div>
+
+            <div class="chat-messages" id="messages-container">
+                <div class="message bot">Hello! I'm ready to answer questions about your PDF.</div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="user-input" placeholder="Ask a question..." autocomplete="off">
+                <button class="primary-btn" id="send-btn" style="margin: 0; padding: 0 24px; border-radius: 14px;">
+                    <ion-icon name="send"></ion-icon>
+                </button>
+            </div>
+
+            <!-- Debug Console -->
+            <div id="debug-console" class="debug-panel hidden">
+                <span class="debug-title">System Debug</span>
+                <div id="debug-content" class="debug-json">Waiting for interaction...</div>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
